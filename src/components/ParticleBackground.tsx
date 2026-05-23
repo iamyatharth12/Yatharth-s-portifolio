@@ -147,31 +147,38 @@ export default function ParticleBackground() {
         const renderX = p.x + parallaxX;
         const renderY = p.y + parallaxY;
 
-        // Volumetric Lens Blur rendering
-        ctx.beginPath();
-        ctx.arc(renderX, renderY, p.size, 0, Math.PI * 2);
-        
-        // Large, foreground particles get a gorgeous organic camera blur gradient
+        // Volumetric Lens Blur rendering (Cheaper alternative: concentric circles representing blur core)
         if (p.depth > 1.8 && tier === 'HIGH') {
-          const blurGradient = ctx.createRadialGradient(
-            renderX, renderY, p.size * 0.1,
-            renderX, renderY, p.size
-          );
-          blurGradient.addColorStop(0, `rgba(255, 255, 255, ${p.alpha * 1.5})`);
-          blurGradient.addColorStop(0.3, `rgba(255, 255, 255, ${p.alpha * 0.6})`);
-          blurGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          // Draw outer blurred bubble layer
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.12})`;
+          ctx.beginPath();
+          ctx.arc(renderX, renderY, p.size, 0, Math.PI * 2);
+          ctx.fill();
           
-          ctx.fillStyle = blurGradient;
-        } else if (p.glow) {
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = 'rgba(139, 92, 246, 0.3)';
+          // Draw inner softer core
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.4})`;
+          ctx.beginPath();
+          ctx.arc(renderX, renderY, p.size * 0.4, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.glow && tier === 'HIGH') {
+          // Draw outer glow sphere
+          ctx.fillStyle = `rgba(139, 92, 246, ${p.alpha * 0.22})`;
+          ctx.beginPath();
+          ctx.arc(renderX, renderY, p.size * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          
+          // Draw inner bright core
           ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 1.3})`;
+          ctx.beginPath();
+          ctx.arc(renderX, renderY, p.size, 0, Math.PI * 2);
+          ctx.fill();
         } else {
-          ctx.shadowBlur = 0;
+          // Standard dust particles - extremely fast single-fill rendering
           ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(renderX, renderY, p.size, 0, Math.PI * 2);
+          ctx.fill();
         }
-        
-        ctx.fill();
       });
 
       // Atmospheric twilight violet connecting webs (High performance tier only)

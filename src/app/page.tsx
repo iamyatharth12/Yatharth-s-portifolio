@@ -2,13 +2,16 @@
 
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
-import Projects from '../components/Projects';
-import About from '../components/About';
-import Skills from '../components/Skills';
-import Contact from '../components/Contact';
 import Loader from '../components/Loader';
+
+// Code-split heavy below-the-fold content modules to optimize initial boot and exit transitions
+const Projects = dynamic(() => import('../components/Projects'), { ssr: true });
+const About = dynamic(() => import('../components/About'), { ssr: true });
+const Skills = dynamic(() => import('../components/Skills'), { ssr: true });
+const Contact = dynamic(() => import('../components/Contact'), { ssr: true });
 
 export default function Home() {
   const [loaded, setLoaded] = useState(false);

@@ -9,10 +9,10 @@ export default function AmbientLighting() {
 
   if (tier === 'LOW') {
     return (
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-black">
-        {/* Subtle Static Ambient Lights */}
-        <div className="absolute top-[-10%] left-[-10%] w-[70%] h-[70%] rounded-full bg-indigo-950/15 blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] rounded-full bg-purple-950/10 blur-[120px]" />
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-[#020204]">
+        {/* Subtle Static Hardware-Accelerated Ambient Gradients */}
+        <div className="absolute top-[-10%] left-[-10%] w-[70%] h-[70%] bg-[radial-gradient(circle,rgba(99,102,241,0.06)_0%,transparent_70%)]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] bg-[radial-gradient(circle,rgba(168,85,247,0.04)_0%,transparent_70%)]" />
         {/* Vignette fallback */}
         <div className="cinematic-vignette" />
       </div>
@@ -20,53 +20,53 @@ export default function AmbientLighting() {
   }
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#020205] select-none">
-      {/* High-Contrast Drifting Indigo Core */}
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#020204] select-none">
+      {/* High-Performance Drifting Indigo Core (Gradients replace CPU-heavy filter blurs) */}
       <motion.div
         animate={{
-          x: [0, 80, -60, 0],
-          y: [0, -100, 70, 0],
-          scale: [1, 1.2, 0.95, 1],
+          x: [0, 60, -40, 0],
+          y: [0, -80, 50, 0],
+          scale: [1, 1.15, 0.95, 1],
         }}
         transition={{
-          duration: 22,
+          duration: 25,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
         style={{ willChange: 'transform' }}
-        className="absolute top-[-25%] left-[-20%] w-[90vw] h-[90vw] rounded-full bg-gradient-to-tr from-indigo-950/20 via-indigo-900/25 to-transparent blur-[160px] md:blur-[240px]"
+        className="absolute top-[-25%] left-[-20%] w-[90vw] h-[90vw] bg-[radial-gradient(circle,rgba(99,102,241,0.1)_0%,transparent_70%)]"
       />
 
       {/* Rich Violet Core Flare balanced for Asymmetry */}
       <motion.div
         animate={{
-          x: [0, -90, 60, 0],
-          y: [0, 90, -70, 0],
-          scale: [1, 0.9, 1.15, 1],
+          x: [0, -70, 50, 0],
+          y: [0, 70, -50, 0],
+          scale: [1, 0.95, 1.1, 1],
         }}
         transition={{
-          duration: 26,
+          duration: 30,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
         style={{ willChange: 'transform' }}
-        className="absolute bottom-[-20%] right-[-15%] w-[85vw] h-[85vw] rounded-full bg-gradient-to-bl from-purple-950/20 via-violet-900/25 to-transparent blur-[160px] md:blur-[240px]"
+        className="absolute bottom-[-20%] right-[-15%] w-[85vw] h-[85vw] bg-[radial-gradient(circle,rgba(139,92,246,0.07)_0%,transparent_70%)]"
       />
 
       {/* Direct speculative Cyan flare under the left-aligned hero typography */}
       <motion.div
         animate={{
-          x: [0, 40, -40, 0],
-          y: [0, 30, -30, 0],
-          opacity: [0.15, 0.25, 0.15, 0.15],
+          x: [0, 30, -30, 0],
+          y: [0, 20, -20, 0],
+          opacity: [0.15, 0.22, 0.15, 0.15],
         }}
         transition={{
-          duration: 18,
+          duration: 20,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
         style={{ willChange: 'transform' }}
-        className="absolute top-[15%] left-[5%] w-[55vw] h-[55vw] rounded-full bg-cyan-950/15 blur-[200px]"
+        className="absolute top-[15%] left-[5%] w-[55vw] h-[55vw] bg-[radial-gradient(circle,rgba(6,182,212,0.05)_0%,transparent_70%)]"
       />
 
       {/* Cinematic Viewport Vignette */}

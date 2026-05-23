@@ -42,7 +42,7 @@ function ScholrCard() {
         className="glass-panel rounded-3xl p-6 md:p-10 mb-12 cursor-pointer relative z-10 border-white/05 overflow-hidden group select-none"
       >
       <motion.div style={{ background: glowStyle }} className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
-      <div className="absolute top-0 right-0 w-[260px] h-[260px] rounded-full bg-gradient-to-bl from-emerald-500/10 via-teal-500/05 to-transparent blur-[80px] pointer-events-none z-0" />
+      <div className="absolute top-0 right-0 w-[260px] h-[260px] rounded-full bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.06)_0%,transparent_70%)] pointer-events-none z-0" />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style={{ transform: 'translateZ(30px)' }}>
         {/* Specs */}
@@ -169,7 +169,7 @@ function ExplainXCard() {
         className="glass-panel rounded-3xl p-6 md:p-10 mb-12 cursor-pointer relative z-10 border-white/05 overflow-hidden group select-none"
       >
       <motion.div style={{ background: glowStyle }} className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
-      <div className="absolute top-0 right-0 w-[260px] h-[260px] rounded-full bg-gradient-to-bl from-purple-500/10 via-indigo-500/05 to-transparent blur-[80px] pointer-events-none z-0" />
+      <div className="absolute top-0 right-0 w-[260px] h-[260px] rounded-full bg-[radial-gradient(circle_at_top_right,rgba(168,85,247,0.06)_0%,transparent_70%)] pointer-events-none z-0" />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style={{ transform: 'translateZ(30px)' }}>
         {/* Specs */}
@@ -290,7 +290,7 @@ function AriaCard() {
         className="glass-panel rounded-3xl p-6 md:p-10 mb-12 cursor-pointer relative z-10 border-white/05 overflow-hidden group select-none"
       >
       <motion.div style={{ background: glowStyle }} className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
-      <div className="absolute top-0 right-0 w-[260px] h-[260px] rounded-full bg-gradient-to-bl from-indigo-500/10 via-purple-500/05 to-transparent blur-[80px] pointer-events-none z-0" />
+      <div className="absolute top-0 right-0 w-[260px] h-[260px] rounded-full bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.06)_0%,transparent_70%)] pointer-events-none z-0" />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style={{ transform: 'translateZ(30px)' }}>
         {/* Specs */}

@@ -54,12 +54,21 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
   return (
     <div className="min-h-screen bg-[#020204] text-slate-100 font-sans selection:bg-purple-500/30 selection:text-purple-200 overflow-x-hidden relative">
       
-      {/* Cinematic Vignettes and Spotlights */}
+      {/* Cinematic Vignettes and Spotlights (Gradients replace CPU-heavy blur filters) */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.02),transparent_60%)] pointer-events-none" />
-        <div className={`absolute top-0 right-0 w-[450px] h-[450px] rounded-full bg-gradient-to-bl from-${project.primaryColor}/05 via-transparent to-transparent blur-[120px]`} />
-        <div className="absolute bottom-0 left-0 w-[550px] h-[550px] rounded-full bg-[radial-gradient(circle_at_bottom_left,rgba(99,102,241,0.03),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[#020204]/10 backdrop-blur-[1px] mix-blend-overlay" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.01),transparent_60%)] pointer-events-none" />
+        <div 
+          style={{ 
+            background: `radial-gradient(circle at top right, ${
+              project.id === 'scholr' ? 'rgba(16, 185, 129, 0.05)' :
+              project.id === 'explainx-pro' ? 'rgba(168, 85, 247, 0.05)' :
+              project.id === 'aria' ? 'rgba(99, 102, 241, 0.05)' : 'rgba(148, 163, 184, 0.05)'
+            } 0%, transparent 70%)` 
+          }}
+          className="absolute top-0 right-0 w-[450px] h-[450px] rounded-full" 
+        />
+        <div className="absolute bottom-0 left-0 w-[550px] h-[550px] rounded-full bg-[radial-gradient(circle_at_bottom_left,rgba(99,102,241,0.02),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[#020204]/05 mix-blend-overlay" />
       </div>
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-16 relative z-10">
@@ -396,7 +405,7 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           transition={{ duration: 0.8 }}
           className="mb-20 glass-panel rounded-3xl p-6 md:p-10 border-white/05 relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 w-[300px] h-[300px] rounded-full bg-gradient-to-bl from-purple-500/03 to-transparent blur-[100px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[300px] h-[300px] rounded-full bg-[radial-gradient(circle_at_top_right,rgba(168,85,247,0.03)_0%,transparent_70%)] pointer-events-none" />
           
           <div className="max-w-3xl space-y-6">
             <div>
