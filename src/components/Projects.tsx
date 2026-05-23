@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Link from 'next/link';
 import { motion, useSpring, useMotionTemplate } from 'framer-motion';
 import { sectionReveal, staggerContainer } from '../lib/motion';
 import { Terminal, Shield, Briefcase, ExternalLink, Cpu, Target, Database } from 'lucide-react';
@@ -31,14 +32,15 @@ function ScholrCard() {
   const glowStyle = useMotionTemplate`radial-gradient(400px circle at ${mouseX}px ${mouseY}px, rgba(16, 185, 129, 0.06), transparent 80%)`;
 
   return (
-    <motion.div
-      variants={sectionReveal}
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ transform: tiltStyle, transformStyle: 'preserve-3d' }}
-      className="glass-panel rounded-3xl p-6 md:p-10 mb-12 cursor-pointer relative z-10 border-white/05 overflow-hidden group select-none"
-    >
+    <Link href="/projects/scholr" className="block no-underline">
+      <motion.div
+        variants={sectionReveal}
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{ transform: tiltStyle, transformStyle: 'preserve-3d' }}
+        className="glass-panel rounded-3xl p-6 md:p-10 mb-12 cursor-pointer relative z-10 border-white/05 overflow-hidden group select-none"
+      >
       <motion.div style={{ background: glowStyle }} className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
       <div className="absolute top-0 right-0 w-[260px] h-[260px] rounded-full bg-gradient-to-bl from-emerald-500/10 via-teal-500/05 to-transparent blur-[80px] pointer-events-none z-0" />
 
@@ -127,6 +129,7 @@ function ScholrCard() {
         </div>
       </div>
     </motion.div>
+  </Link>
   );
 }
 
@@ -156,14 +159,15 @@ function ExplainXCard() {
   const glowStyle = useMotionTemplate`radial-gradient(400px circle at ${mouseX}px ${mouseY}px, rgba(139, 92, 246, 0.05), transparent 80%)`;
 
   return (
-    <motion.div
-      variants={sectionReveal}
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ transform: tiltStyle, transformStyle: 'preserve-3d' }}
-      className="glass-panel rounded-3xl p-6 md:p-10 mb-12 cursor-pointer relative z-10 border-white/05 overflow-hidden group select-none"
-    >
+    <Link href="/projects/explainx-pro" className="block no-underline">
+      <motion.div
+        variants={sectionReveal}
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{ transform: tiltStyle, transformStyle: 'preserve-3d' }}
+        className="glass-panel rounded-3xl p-6 md:p-10 mb-12 cursor-pointer relative z-10 border-white/05 overflow-hidden group select-none"
+      >
       <motion.div style={{ background: glowStyle }} className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
       <div className="absolute top-0 right-0 w-[260px] h-[260px] rounded-full bg-gradient-to-bl from-purple-500/10 via-indigo-500/05 to-transparent blur-[80px] pointer-events-none z-0" />
 
@@ -246,6 +250,7 @@ function ExplainXCard() {
         </div>
       </div>
     </motion.div>
+  </Link>
   );
 }
 
@@ -275,14 +280,15 @@ function AriaCard() {
   const glowStyle = useMotionTemplate`radial-gradient(400px circle at ${mouseX}px ${mouseY}px, rgba(139, 92, 246, 0.05), transparent 80%)`;
 
   return (
-    <motion.div
-      variants={sectionReveal}
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ transform: tiltStyle, transformStyle: 'preserve-3d' }}
-      className="glass-panel rounded-3xl p-6 md:p-10 mb-12 cursor-pointer relative z-10 border-white/05 overflow-hidden group select-none"
-    >
+    <Link href="/projects/aria" className="block no-underline">
+      <motion.div
+        variants={sectionReveal}
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{ transform: tiltStyle, transformStyle: 'preserve-3d' }}
+        className="glass-panel rounded-3xl p-6 md:p-10 mb-12 cursor-pointer relative z-10 border-white/05 overflow-hidden group select-none"
+      >
       <motion.div style={{ background: glowStyle }} className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
       <div className="absolute top-0 right-0 w-[260px] h-[260px] rounded-full bg-gradient-to-bl from-indigo-500/10 via-purple-500/05 to-transparent blur-[80px] pointer-events-none z-0" />
 
@@ -367,6 +373,7 @@ function AriaCard() {
         </div>
       </div>
     </motion.div>
+  </Link>
   );
 }
 
