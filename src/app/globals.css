@@ -7,12 +7,13 @@
   --color-obsidian-black: #030303;
   --color-obsidian-space: #080810;
   
-  --color-accent-cyan: #06B6D4;
-  --color-accent-blue: #3B82F6;
+  --color-accent-violet: #8B5CF6;
+  --color-accent-silver: #94A3B8;
   
   --animate-grain: grain 8s steps(10) infinite;
   --animate-pulse-slow: pulse 12s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-scanline: scanline 6s linear infinite;
+  --animate-glow-sweep: glow-sweep 3s ease-in-out infinite;
 }
 
 @keyframes grain {
@@ -33,9 +34,15 @@
   100% { transform: translateY(100%); }
 }
 
+@keyframes glow-sweep {
+  0% { border-color: rgba(255, 255, 255, 0.08); }
+  50% { border-color: rgba(139, 92, 246, 0.25); }
+  100% { border-color: rgba(255, 255, 255, 0.08); }
+}
+
 /* Premium dark layout defaults */
 :root {
-  --background: #030303;
+  --background: #020205;
   --foreground: #F8FAFC;
 }
 
@@ -47,40 +54,69 @@ html, body {
   scroll-behavior: smooth;
 }
 
-/* Centralized Glassmorphism Design System (Vision Pro inspired) */
-.glass-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.15),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.2),
-    0 12px 40px rgba(0, 0, 0, 0.5);
-  position: relative;
+/* Dark Cinematic Vignette */
+.cinematic-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.98);
+  background: radial-gradient(circle, transparent 35%, rgba(2, 2, 5, 0.8) 100%);
 }
 
-/* Specular glass sheen highlight */
+/* Upgraded Glassmorphism Design System (Vision Pro Realism) */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.005) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+    0 16px 40px rgba(0, 0, 0, 0.7);
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* SPECULAR overlay using a physical microscopic SVG noise tooth */
 .glass-panel::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 40%);
+  background: 
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 1;
 }
 
-/* Darker glass variant for high-contrast text layering */
+/* Specular active hover sweep */
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+    0 24px 50px rgba(0, 0, 0, 0.8);
+}
+
+/* Double border light sweep helper */
+.glass-sweep {
+  animation: glow-sweep 6s infinite;
+}
+
+/* Darker glass variant for high-contrast layers */
 .glass-panel-dark {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.3) 0%, rgba(8, 8, 16, 0.4) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.35) 0%, rgba(8, 8, 16, 0.5) 100%);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
   box-shadow: 
     inset 0 1px 1px rgba(255, 255, 255, 0.08),
-    0 16px 48px rgba(0, 0, 0, 0.6);
+    inset 0 -1px 2px rgba(0, 0, 0, 0.6),
+    0 24px 56px rgba(0, 0, 0, 0.8);
   position: relative;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-panel-dark::before {
@@ -88,19 +124,21 @@ html, body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 50%);
+  background: 
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 1;
 }
 
-/* Interactive Cursor Spotlight Glow container */
+/* Specular Violet spotlight glow */
 .spotlight-glow {
   position: absolute;
   border-radius: inherit;
   inset: 0;
   background: radial-gradient(
-    400px circle at var(--x, 0px) var(--y, 0px),
-    rgba(6, 182, 212, 0.08),
+    300px circle at var(--x, 0px) var(--y, 0px),
+    rgba(139, 92, 246, 0.07),
     transparent 80%
   );
   opacity: 0;
@@ -120,20 +158,19 @@ html, body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #030303;
+  background: #020205;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 4px;
-  border: 2px solid #030303;
+  border: 2px solid #020205;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(6, 182, 212, 0.4);
+  background: rgba(139, 92, 246, 0.25);
 }
 
-/* Hide horizontal scrollbar */
 ::-webkit-scrollbar:horizontal {
   height: 0px;
 }

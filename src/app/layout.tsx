@@ -21,21 +21,21 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: 'Yatharth | Premium Interactive Portfolio',
-  description: 'An Awwwards-level interactive developer portfolio showcasing design sophistication, technical engineering capability, and premium digital products.',
-  keywords: ['Creative Developer', 'Interactive Portfolio', 'Apple Vision Pro', 'Awwwards', 'Frontend Engineer', 'Next.js', 'Framer Motion'],
-  authors: [{ name: 'Yatharth' }],
+  title: 'Yatharth (c0mrade) | Product Builder & Systems Engineer',
+  description: 'A premium creative portfolio of a young builder, product creator, startup founder, and experimental technologist obsessed with systems design, developer tooling, and custom visual products.',
+  keywords: ['Yatharth', 'c0mrade', 'Product Builder', 'Systems Engineer', 'AI Systems', 'Developer Tooling', 'Startups', 'Operating Systems', 'Linux', 'Awwwards'],
+  authors: [{ name: 'Yatharth (c0mrade)' }],
   metadataBase: new URL('https://yatharth.dev'),
   openGraph: {
-    title: 'Yatharth | Premium Creative Developer Portfolio',
-    description: 'Cinematic, visually expensive web design and premium frontend engineering.',
+    title: 'Yatharth (c0mrade) | Creative Product Builder & Systems Engineer',
+    description: 'Immersive interactions, digital products, and cinematic developer tooling.',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Yatharth | Creative Developer',
-    description: 'Immersive interactions and technical sophistication.',
+    title: 'Yatharth (c0mrade) | Product Builder & Systems Engineer',
+    description: 'Bypassing generic templates to design handcrafted software systems.',
   },
 };
 
@@ -46,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${outfit.variable}`}>
-      <body className="antialiased bg-obsidian-black text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
+      <body className="antialiased bg-obsidian-black text-slate-100 selection:bg-purple-500/30 selection:text-purple-200">
         <SmoothScroll>
           {/* Atmospheric Space Layout */}
           <AmbientLighting />

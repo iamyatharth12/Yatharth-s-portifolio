@@ -12,13 +12,15 @@ interface Particle {
   vx: number;
   vy: number;
   alpha: number;
-  depth: number; // 0.5 to 2.0 (smaller is further away)
+  depth: number; // 0.5 to 2.5 (larger is closer, experiencing higher blur & speed)
   glow: boolean;
+  angle: number; // Organic wave oscillation reference angle
+  angleSpeed: number;
 }
 
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const mouseRef = useRef({ x: 0, y: 0, rx: 0, ry: 0 }); // Mouse position and reactive coordinates
+  const mouseRef = useRef({ x: 0, y: 0, rx: 0, ry: 0 }); // Mouse coordinate interpolation
   const tier = usePerformanceTier();
 
   useEffect(() => {
@@ -30,9 +32,11 @@ export default function ParticleBackground() {
 
     let animationFrameId: number;
     let particles: Particle[] = [];
-    const particleCount = tier === 'HIGH' ? 120 : tier === 'MEDIUM' ? 60 : 20;
+    let time = 0;
+    
+    // Scale particle count dynamically to maintain Locked 60 FPS
+    const particleCount = tier === 'HIGH' ? 90 : tier === 'MEDIUM' ? 45 : 15;
 
-    // Resize canvas to cover screen
     const resizeCanvas = () => {
       const dpr = window.devicePixelRatio || 1;
       canvas.width = window.innerWidth * dpr;
@@ -43,16 +47,24 @@ export default function ParticleBackground() {
       initParticles();
     };
 
-    // Initialize particles
     const initParticles = () => {
       particles = [];
       const w = window.innerWidth;
       const h = window.innerHeight;
 
       for (let i = 0; i < particleCount; i++) {
-        const depth = Math.random() * 1.5 + 0.5; // Depth factor
-        const size = (Math.random() * 2 + 1) * (depth * 0.8);
-        const glow = Math.random() > 0.8 && tier === 'HIGH';
+        const depth = Math.random() * 2.0 + 0.5; // Layered depth
+        
+        // Microscopic sharp dust stars vs soft volumetric bubbles
+        const isForeground = depth > 1.8;
+        const size = isForeground 
+          ? (Math.random() * 4 + 6) // Foreground: Large but very soft
+          : (Math.random() * 0.5 + 0.4); // Background: Ultra microscopic sharp dust stars (0.4px - 0.9px)
+          
+        const glow = Math.random() > 0.85 && tier === 'HIGH' && !isForeground;
+        const alpha = isForeground 
+          ? (Math.random() * 0.03 + 0.02) // Foreground: extremely light (0.02 - 0.05)
+          : (Math.random() * 0.35 + 0.15); // Background: standard dust (0.15 - 0.5)
 
         particles.push({
           x: Math.random() * w,
@@ -60,20 +72,20 @@ export default function ParticleBackground() {
           originX: 0,
           originY: 0,
           size,
-          vx: (Math.random() - 0.5) * 0.15 * (depth * 0.8),
-          vy: (Math.random() - 0.5) * 0.15 * (depth * 0.8),
-          alpha: Math.random() * 0.5 + 0.2,
+          vx: (Math.random() - 0.5) * 0.08 * (depth * 0.7),
+          vy: (Math.random() - 0.5) * 0.08 * (depth * 0.7),
+          alpha,
           depth,
           glow,
+          angle: Math.random() * Math.PI * 2,
+          angleSpeed: (Math.random() - 0.5) * 0.004,
         });
-        
-        // Save initial coordinates
+
         particles[i].originX = particles[i].x;
         particles[i].originY = particles[i].y;
       }
     };
 
-    // Performance mouse listener
     const handleMouseMove = (e: MouseEvent) => {
       mouseRef.current.x = e.clientX;
       mouseRef.current.y = e.clientY;
@@ -87,56 +99,73 @@ export default function ParticleBackground() {
     const animate = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      time += 1;
 
       ctx.clearRect(0, 0, w, h);
 
-      // Smooth mouse coordinates interpolation
-      mouseRef.current.rx += (mouseRef.current.x - mouseRef.current.rx) * 0.08;
-      mouseRef.current.ry += (mouseRef.current.y - mouseRef.current.ry) * 0.08;
+      // Smooth coordinate interpolation (inertia)
+      mouseRef.current.rx += (mouseRef.current.x - mouseRef.current.rx) * 0.05;
+      mouseRef.current.ry += (mouseRef.current.y - mouseRef.current.ry) * 0.05;
 
       particles.forEach((p) => {
-        // Apply passive float drift
-        p.x += p.vx;
-        p.y += p.vy;
+        // Oscillation angle updates
+        p.angle += p.angleSpeed;
 
-        // Wrap around screen boundaries
-        if (p.x < 0) p.x = w;
-        if (p.x > w) p.x = 0;
-        if (p.y < 0) p.y = h;
-        if (p.y > h) p.y = 0;
+        // Combine base velocity with organic sinusoidal turbulence
+        const waveX = Math.sin(p.angle + time * 0.004) * 0.06 * p.depth;
+        const waveY = Math.cos(p.angle + time * 0.004) * 0.06 * p.depth;
 
-        // Interactive mouse repulsion physics
+        p.x += p.vx + waveX;
+        p.y += p.vy + waveY;
+
+        // Wrap around screen boundaries smoothly
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        if (p.y < -10) p.y = h + 10;
+        if (p.y > h + 10) p.y = -10;
+
+        // Dynamic mouse repulsion physics
         if (tier !== 'LOW') {
           const dx = p.x - mouseRef.current.rx;
           const dy = p.y - mouseRef.current.ry;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          const activeRadius = 150 * p.depth; // Repel radius scales with particle depth
+          const activeRadius = 120 * p.depth;
 
           if (dist < activeRadius) {
             const force = (activeRadius - dist) / activeRadius;
-            const angle = Math.atan2(dy, dx);
+            const forceAngle = Math.atan2(dy, dx);
             
-            // Push away
-            p.x += Math.cos(angle) * force * 2.5 * p.depth;
-            p.y += Math.sin(angle) * force * 2.5 * p.depth;
+            p.x += Math.cos(forceAngle) * force * 1.5 * p.depth;
+            p.y += Math.sin(forceAngle) * force * 1.5 * p.depth;
           }
         }
 
-        // Apply visual parallax offset based on interpolated mouse position
-        const parallaxX = (mouseRef.current.rx - w / 2) * 0.015 * p.depth;
-        const parallaxY = (mouseRef.current.ry - h / 2) * 0.015 * p.depth;
+        // Parallax depth offset mapping
+        const parallaxX = (mouseRef.current.rx - w / 2) * 0.01 * p.depth;
+        const parallaxY = (mouseRef.current.ry - h / 2) * 0.01 * p.depth;
 
         const renderX = p.x + parallaxX;
         const renderY = p.y + parallaxY;
 
-        // Draw particle
+        // Volumetric Lens Blur rendering
         ctx.beginPath();
         ctx.arc(renderX, renderY, p.size, 0, Math.PI * 2);
         
-        if (p.glow) {
-          ctx.shadowBlur = 12;
-          ctx.shadowColor = 'rgba(6, 182, 212, 0.4)';
-          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 1.5})`;
+        // Large, foreground particles get a gorgeous organic camera blur gradient
+        if (p.depth > 1.8 && tier === 'HIGH') {
+          const blurGradient = ctx.createRadialGradient(
+            renderX, renderY, p.size * 0.1,
+            renderX, renderY, p.size
+          );
+          blurGradient.addColorStop(0, `rgba(255, 255, 255, ${p.alpha * 1.5})`);
+          blurGradient.addColorStop(0.3, `rgba(255, 255, 255, ${p.alpha * 0.6})`);
+          blurGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          
+          ctx.fillStyle = blurGradient;
+        } else if (p.glow) {
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = 'rgba(139, 92, 246, 0.3)';
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 1.3})`;
         } else {
           ctx.shadowBlur = 0;
           ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
@@ -145,28 +174,29 @@ export default function ParticleBackground() {
         ctx.fill();
       });
 
-      // Simple visual lines connecting closer particles (High performance tier only)
+      // Atmospheric twilight violet connecting webs (High performance tier only)
       if (tier === 'HIGH') {
         ctx.shadowBlur = 0;
+        ctx.lineWidth = 0.5;
         for (let i = 0; i < particles.length; i++) {
           for (let j = i + 1; j < particles.length; j++) {
             const p1 = particles[i];
             const p2 = particles[j];
             
-            // Only connect particles in matching high depth planes
-            if (p1.depth < 1.2 || p2.depth < 1.2) continue;
+            // Do not connect foreground blurred bubbles to keep focus crisp
+            if (p1.depth > 1.8 || p2.depth > 1.8) continue;
+            if (p1.depth < 1.3 || p2.depth < 1.3) continue;
 
             const dx = p1.x - p2.x;
             const dy = p1.y - p2.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
 
-            if (dist < 80) {
-              const alpha = (1 - dist / 80) * 0.08;
+            if (dist < 70) {
+              const alpha = (1 - dist / 70) * 0.04;
               ctx.beginPath();
-              ctx.moveTo(p1.x + (mouseRef.current.rx - w/2) * 0.015 * p1.depth, p1.y + (mouseRef.current.ry - h/2) * 0.015 * p1.depth);
-              ctx.lineTo(p2.x + (mouseRef.current.rx - w/2) * 0.015 * p2.depth, p2.y + (mouseRef.current.ry - h/2) * 0.015 * p2.depth);
-              ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
-              ctx.lineWidth = 0.5;
+              ctx.moveTo(p1.x + (mouseRef.current.rx - w/2) * 0.01 * p1.depth, p1.y + (mouseRef.current.ry - h/2) * 0.01 * p1.depth);
+              ctx.lineTo(p2.x + (mouseRef.current.rx - w/2) * 0.01 * p2.depth, p2.y + (mouseRef.current.ry - h/2) * 0.01 * p2.depth);
+              ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`;
               ctx.stroke();
             }
           }

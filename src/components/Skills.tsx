@@ -3,11 +3,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { sectionReveal, staggerContainer } from '../lib/motion';
-import { Layout, Palette, Server } from 'lucide-react';
+import { Cpu, Layout, Sparkles, Rocket } from 'lucide-react';
 
 interface Skill {
   name: string;
-  level: number; // Percentage (e.g. 95)
+  level: number; // Authentic Confidence/Depth level
 }
 
 interface SkillGroup {
@@ -19,39 +19,51 @@ interface SkillGroup {
 
 const SKILL_GROUPS: SkillGroup[] = [
   {
+    title: 'PRODUCT ENGINEERING',
+    icon: Cpu,
+    description: 'Turning concepts into functional software. Focused on building lean MVPs, structural system design, and shipping fast iteration loops.',
+    skills: [
+      { name: 'Next.js Product Development', level: 90 },
+      { name: 'System Design Thinking', level: 85 },
+      { name: 'MVP Building & Iteration', level: 92 },
+      { name: 'Scalable Frontend Architecture', level: 88 },
+      { name: 'Deployment & Shipping Workflow', level: 86 },
+    ],
+  },
+  {
     title: 'FRONTEND ENGINEERING',
     icon: Layout,
-    description: 'Developing hyper-fast interactive applications with robust architecture and responsive fluid structures.',
+    description: 'Crafting modern, interactive user interfaces. Passionate about fluid layouts, responsive architectures, and motion-driven design.',
     skills: [
-      { name: 'React / Next.js (App Router)', level: 98 },
-      { name: 'TypeScript & OOP Architectures', level: 94 },
-      { name: 'Framer Motion & Momentum Scroll', level: 96 },
-      { name: 'Canvas2D / WebGL Repulsions', level: 90 },
-      { name: 'Performance Tier Sampling', level: 92 },
+      { name: 'React / Next.js', level: 92 },
+      { name: 'TypeScript Foundations', level: 90 },
+      { name: 'Responsive UI Systems', level: 88 },
+      { name: 'Motion Driven Interfaces', level: 86 },
+      { name: 'Frontend Performance Awareness', level: 84 },
     ],
   },
   {
-    title: 'INTERACTION & UI DESIGN',
-    icon: Palette,
-    description: 'Crafting luxury visual languages, immersive glass-morphic patterns, and motion-driven layout systems.',
+    title: 'AI & SYSTEMS DEV',
+    icon: Sparkles,
+    description: 'Experimenting with localized agent concepts, tooling integrations, Python helper scripts, and automated execution workflows.',
     skills: [
-      { name: 'Apple Vision Pro Material Design', level: 95 },
-      { name: 'Advanced Cinematic Typography', level: 92 },
-      { name: 'Figma Prototyping & Layouts', level: 88 },
-      { name: 'Spatial Depth & Parallax Art', level: 90 },
-      { name: 'Lighting Shaders & Reflections', level: 85 },
+      { name: 'AI Assistant Systems', level: 88 },
+      { name: 'Local / Cloud AI Integration', level: 86 },
+      { name: 'Developer Tool Concepts', level: 84 },
+      { name: 'Python Application Development', level: 82 },
+      { name: 'Tool Execution & Automation', level: 85 },
     ],
   },
   {
-    title: 'SYSTEM ARCHITECTURE',
-    icon: Server,
-    description: 'Engineering optimized headless endpoints, caching middlewares, and bulletproof deployment pipelines.',
+    title: 'BUILDER & STARTUP',
+    icon: Rocket,
+    description: 'Solving real-world problems through rapid experimentation, clean UX intuition, and technical creativity.',
     skills: [
-      { name: 'Node.js & Backend Runtimes', level: 86 },
-      { name: 'Edge Handlers & Serverless Middleware', level: 88 },
-      { name: 'RESTful / GraphQL API Scalability', level: 90 },
-      { name: 'Vercel / Cloudflare Infrastructure', level: 94 },
-      { name: 'Core Web Vitals Optimizations', level: 98 },
+      { name: 'Problem Solving Through Products', level: 92 },
+      { name: 'Rapid Experimentation', level: 90 },
+      { name: 'Product Direction & Roadmapping', level: 85 },
+      { name: 'User Experience Thinking', level: 88 },
+      { name: 'Technical Creativity', level: 90 },
     ],
   },
 ];
@@ -59,7 +71,7 @@ const SKILL_GROUPS: SkillGroup[] = [
 export default function Skills() {
   return (
     <section id="skills" className="relative py-28 px-4 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
         <motion.div
@@ -69,13 +81,13 @@ export default function Skills() {
           variants={sectionReveal}
           className="mb-20 text-center lg:text-left relative z-20"
         >
-          <div className="text-xs uppercase tracking-widest text-cyan-400 font-bold font-space mb-3">
+          <div className="text-xs uppercase tracking-widest text-purple-400 font-bold font-space mb-3">
             Competency Dashboard
           </div>
           <h2 className="font-space font-extrabold text-4xl md:text-6xl text-slate-100 tracking-tight">
-            ENGINEERED SPECIALTIES
+            BUILDER CAPABILITIES
           </h2>
-          <div className="w-[120px] h-[2px] bg-gradient-to-r from-cyan-500 to-blue-500 mt-6 mx-auto lg:mx-0" />
+          <div className="w-[120px] h-[2px] bg-gradient-to-r from-purple-500 to-indigo-500 mt-6 mx-auto lg:mx-0" />
         </motion.div>
 
         {/* Dashboard Grid */}
@@ -84,7 +96,7 @@ export default function Skills() {
           whileInView="show"
           viewport={{ once: true, margin: '-100px' }}
           variants={staggerContainer(0.15)}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8 relative z-10"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10"
         >
           {SKILL_GROUPS.map((group, gIdx) => {
             const Icon = group.icon;
@@ -92,24 +104,26 @@ export default function Skills() {
               <motion.div
                 key={gIdx}
                 variants={sectionReveal}
-                className="glass-panel rounded-3xl p-6 md:p-8 border-white/05 hover:border-white/10 hover:shadow-[0_12px_40px_rgba(6,182,212,0.06)] transition-all duration-500 select-none group"
+                className="glass-panel rounded-3xl p-6 md:p-8 border-white/05 hover:border-white/10 hover:shadow-[0_12px_40px_rgba(139,92,246,0.05)] transition-all duration-500 select-none group flex flex-col justify-between h-full"
               >
-                {/* Title & Icon Header */}
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 rounded-2xl glass-panel border-white/10 text-cyan-400 group-hover:scale-110 transition-transform duration-300">
-                    <Icon className="w-6 h-6" />
+                <div>
+                  {/* Title & Icon Header */}
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="p-3 rounded-2xl glass-panel border-white/10 text-purple-400 group-hover:scale-110 transition-transform duration-300">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-space font-extrabold text-[15px] xl:text-[16px] text-slate-100 tracking-tight uppercase leading-snug">
+                        {group.title}
+                      </h3>
+                      <div className="w-[40px] h-[1px] bg-purple-500/50 mt-1" />
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-space font-extrabold text-lg text-slate-100 tracking-tight">
-                      {group.title}
-                    </h3>
-                    <div className="w-[40px] h-[1px] bg-cyan-500/50 mt-1" />
-                  </div>
-                </div>
 
-                <p className="text-slate-400 text-xs md:text-sm font-sans font-light leading-relaxed mb-8 h-[60px] overflow-hidden">
-                  {group.description}
-                </p>
+                  <p className="text-slate-400 text-xs md:text-sm font-sans font-light leading-relaxed mb-8">
+                    {group.description}
+                  </p>
+                </div>
 
                 {/* Progress bars list */}
                 <div className="space-y-6">
@@ -117,18 +131,17 @@ export default function Skills() {
                     <div key={sIdx} className="space-y-2">
                       <div className="flex justify-between text-xs font-sans tracking-wide">
                         <span className="text-slate-300 font-light">{skill.name}</span>
-                        <span className="text-cyan-400 font-semibold">{skill.level}%</span>
+                        <span className="text-purple-400 font-semibold">{skill.level}%</span>
                       </div>
                       
                       {/* Premium Bar Backtrack */}
                       <div className="w-full h-1.5 rounded-full bg-white/05 overflow-hidden border border-white/05 relative">
-                        {/* Glow sweep overlay */}
                         <motion.div
                           initial={{ width: 0 }}
                           whileInView={{ width: `${skill.level}%` }}
                           viewport={{ once: true }}
                           transition={{ duration: 1.5, ease: 'easeOut', delay: 0.2 }}
-                          className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 relative"
+                          className="h-full rounded-full bg-gradient-to-r from-purple-500 via-indigo-500 to-slate-400 relative"
                         >
                           <div className="absolute right-0 top-0 bottom-0 w-4 bg-white/40 blur-xs animate-pulse" />
                         </motion.div>

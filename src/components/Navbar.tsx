@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { navbarEntrance } from '../lib/motion';
 import { Terminal, Briefcase, User, Cpu, Mail } from 'lucide-react';
+import Magnetic from './Magnetic';
 
 const NAV_ITEMS = [
   { label: 'Hero', href: '#hero', icon: Terminal },
@@ -68,29 +69,30 @@ export default function Navbar() {
           const Icon = item.icon;
 
           return (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={(e) => handleClick(e, item.href)}
-              className={`relative px-4 py-2 rounded-full text-xs md:text-sm font-medium tracking-wide uppercase transition-colors duration-300 flex items-center gap-2 select-none group ${
-                isActive ? 'text-cyan-200' : 'text-slate-400 hover:text-slate-100'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{item.label}</span>
+            <Magnetic key={item.label} range={38}>
+              <a
+                href={item.href}
+                onClick={(e) => handleClick(e, item.href)}
+                className={`relative px-4 py-2 rounded-full text-xs md:text-sm font-medium tracking-wide uppercase transition-colors duration-300 flex items-center gap-2 select-none group cursor-pointer ${
+                  isActive ? 'text-purple-300' : 'text-slate-400 hover:text-slate-100'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{item.label}</span>
 
-              {/* Hover bubble overlay effect */}
-              <span className="absolute inset-0 rounded-full bg-white/05 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                {/* Hover bubble overlay effect */}
+                <span className="absolute inset-0 rounded-full bg-white/05 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-              {/* Active pill background */}
-              {isActive && (
-                <motion.div
-                  layoutId="activePill"
-                  className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-blue-500/15 rounded-full border border-cyan-500/25 -z-10"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-            </a>
+                {/* Active pill background */}
+                {isActive && (
+                  <motion.div
+                    layoutId="activePill"
+                    className="absolute inset-0 bg-gradient-to-r from-purple-500/15 to-indigo-500/20 rounded-full border border-purple-500/25 -z-10"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </a>
+            </Magnetic>
           );
         })}
       </nav>

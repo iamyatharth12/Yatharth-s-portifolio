@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { motion, useMotionTemplate, useSpring } from 'framer-motion';
-import { staggerContainer, fadeUp, heroLetterAnimation, glassReveal } from '../lib/motion';
-import { Terminal, ChevronRight, Download } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useSpring, useMotionTemplate } from 'framer-motion';
+import { staggerContainer, fadeUp, glassReveal } from '../lib/motion';
+import { Terminal, ChevronRight, Download, Activity, Globe } from 'lucide-react';
+import Magnetic from './Magnetic';
 
 export default function Hero() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -11,8 +12,6 @@ export default function Hero() {
   // Spring configurations for hyper-smooth Apple Vision Pro tilt physics
   const rotateX = useSpring(0, { stiffness: 120, damping: 20 });
   const rotateY = useSpring(0, { stiffness: 120, damping: 20 });
-  
-  // Custom spotlight position tracking
   const mouseX = useSpring(0, { stiffness: 150, damping: 25 });
   const mouseY = useSpring(0, { stiffness: 150, damping: 25 });
 
@@ -20,20 +19,18 @@ export default function Hero() {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     
-    // Relative coordinates within the card
+    // Relative cursor coordinates within the card
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     
-    // Calculate rotation limits (+/- 8deg)
+    // Calculate rotation limits (+/- 7deg)
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    const rotX = ((y - centerY) / centerY) * -8;
-    const rotY = ((x - centerX) / centerX) * 8;
+    const rotX = ((y - centerY) / centerY) * -7;
+    const rotY = ((x - centerX) / centerX) * 7;
     
     rotateX.set(rotX);
     rotateY.set(rotY);
-
-    // Save absolute coordinates inside CSS vars for spotlight shader mapping
     mouseX.set(x);
     mouseY.set(y);
   };
@@ -43,111 +40,153 @@ export default function Hero() {
     rotateY.set(0);
   };
 
-  // Convert springs into CSS templates
   const tiltStyle = useMotionTemplate`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-  const glowStyle = useMotionTemplate`radial-gradient(350px circle at ${mouseX}px ${mouseY}px, rgba(6, 182, 212, 0.12), transparent 80%)`;
+  const glowStyle = useMotionTemplate`radial-gradient(350px circle at ${mouseX}px ${mouseY}px, rgba(139, 92, 246, 0.1), transparent 80%)`;
 
-  // Letter animations splitting the main cinematic taglines
-  const titleLine1 = "WEAVING CODE".split("");
-  const titleLine2 = "INTO DIGITAL ART".split("");
+  // Sophisticated Awwwards-style Clip-Path Mask Variants
+  const clipMaskReveal = {
+    hidden: { clipPath: 'inset(100% 0% 0% 0%)', y: 40 },
+    show: { 
+      clipPath: 'inset(0% 0% 0% 0%)', 
+      y: 0,
+      transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] as const } 
+    }
+  };
+
+  const titleLine1 = "ENGINEERING SYSTEMS".split("");
+  const titleLine2 = "BUILDING PRODUCTS".split("");
 
   return (
     <section 
       id="hero" 
-      className="relative min-h-screen flex flex-col justify-center items-center px-4 overflow-hidden pt-28 md:pt-20"
+      className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden pt-32 lg:pt-20 select-none"
     >
-      {/* Visual Depth Indicators */}
-      <div className="absolute top-[30%] left-[10%] w-[1px] h-[120px] bg-gradient-to-b from-transparent via-cyan-500/30 to-transparent pointer-events-none hidden md:block" />
-      <div className="absolute bottom-[20%] right-[10%] w-[1px] h-[120px] bg-gradient-to-b from-transparent via-blue-500/30 to-transparent pointer-events-none hidden md:block" />
+      {/* Handcrafted Visual Margins & Coordinate Anchors */}
+      <div className="absolute left-6 top-[35%] bottom-[35%] w-[1px] bg-white/05 hidden xl:flex flex-col justify-between items-center py-4 text-[9px] font-mono tracking-[0.25em] text-slate-500/60 uppercase select-none">
+        <span className="rotate-90 origin-left translate-x-2">SYS.INIT.ACTIVE</span>
+        <Globe className="w-3.5 h-3.5 text-purple-500/40 animate-pulse" />
+        <span className="rotate-90 origin-left translate-x-2">40.7128° N, 74.0060° W</span>
+      </div>
+
+      <div className="absolute right-6 top-[35%] bottom-[35%] w-[1px] bg-white/05 hidden xl:flex flex-col justify-between items-center py-4 text-[9px] font-mono tracking-[0.25em] text-slate-500/60 uppercase select-none">
+        <span className="rotate-90 origin-left translate-x-2">PORTFOLIO_V1.0</span>
+        <Activity className="w-3.5 h-3.5 text-indigo-500/40" />
+        <span className="rotate-90 origin-left translate-x-2">2026 // ED.09 // CLSFD</span>
+      </div>
 
       <motion.div
-        variants={staggerContainer(0.06, 0.4)}
+        variants={staggerContainer(0.08, 0.2)}
         initial="hidden"
         animate="show"
-        className="w-full max-w-6xl flex flex-col justify-center items-center text-center relative z-20"
+        className="w-full max-w-6xl relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
       >
-        {/* Futuristic Sub-Label */}
-        <motion.div 
-          variants={fadeUp}
-          className="flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-cyan-500/20 bg-cyan-950/20 text-cyan-400 text-xs font-semibold uppercase tracking-widest select-none shadow-sm"
-        >
-          <Terminal className="w-3.5 h-3.5 animate-pulse" />
-          <span>Awwwards-Level Product Engineer</span>
-        </motion.div>
-
-        {/* Massive Cinematic Typography */}
-        <h1 className="font-space font-extrabold text-4xl sm:text-6xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tight mb-8 select-none">
-          <span className="block text-slate-100 overflow-hidden py-2">
-            {titleLine1.map((char, index) => (
-              <motion.span
-                key={index}
-                variants={heroLetterAnimation}
-                className="inline-block origin-bottom"
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
-          </span>
-          <span className="block bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 overflow-hidden py-2">
-            {titleLine2.map((char, index) => (
-              <motion.span
-                key={index}
-                variants={heroLetterAnimation}
-                className="inline-block origin-bottom"
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
-          </span>
-        </h1>
-
-        {/* Vision Pro Liquid Glass Content Card */}
-        <motion.div
-          variants={glassReveal}
-          ref={cardRef}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          style={{ transform: tiltStyle, transformStyle: 'preserve-3d' }}
-          className="glass-panel max-w-2xl rounded-2xl p-6 md:p-8 text-left mb-10 cursor-pointer select-none group border-white/10"
-        >
-          {/* Speck spotlight shader */}
+        
+        {/* Left Column: Left-Aligned Cinematic Headings (Spans 7 cols on large screens) */}
+        <div className="lg:col-span-7 flex flex-col items-start text-left relative z-20">
+          
+          {/* Subtle Dynamic Metadata Sub-Label */}
           <motion.div 
-            style={{ background: glowStyle }}
-            className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" 
-          />
-          
-          <div className="relative z-10" style={{ transform: 'translateZ(30px)' }}>
-            <h3 className="font-space text-lg font-bold text-cyan-300 mb-2 uppercase tracking-wide flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
-              Sophisticated Architecture
-            </h3>
-            <p className="text-slate-300 text-sm md:text-base leading-relaxed font-sans font-light">
-              I build immersive, cinematic interfaces and premium software assets. By blending advanced visual composition with rigorous frontend engineering, I design custom digital assets that capture attention and convert at scale.
-            </p>
-          </div>
-        </motion.div>
+            variants={fadeUp}
+            className="flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full border border-purple-500/10 bg-purple-950/15 text-purple-300 text-[10px] font-bold uppercase tracking-[0.2em]"
+          >
+            <Terminal className="w-3.5 h-3.5 animate-pulse" />
+            <span>Experimental Technologist // c0mrade</span>
+          </motion.div>
 
-        {/* Premium CTA Buttons */}
-        <motion.div 
-          variants={fadeUp}
-          className="flex flex-col sm:flex-row items-center gap-4 relative z-10"
-        >
-          <a
-            href="#projects"
-            className="group px-8 py-3.5 rounded-full font-semibold text-sm uppercase tracking-wider text-black bg-white hover:bg-slate-100 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 shadow-[0_4px_30px_rgba(255,255,255,0.15)]"
+          {/* Asymmetric Typography Composition with Slit Clip-Path Masks */}
+          <h1 className="font-space font-extrabold text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight mb-8 select-none">
+            <span className="block overflow-hidden py-1 tracking-tighter">
+              <motion.span
+                variants={clipMaskReveal}
+                className="inline-block text-slate-100"
+              >
+                {titleLine1.join("")}
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden py-1 tracking-wide mt-[-8px] sm:mt-[-16px]">
+              <motion.span
+                variants={clipMaskReveal}
+                className="inline-block bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-indigo-500 to-slate-400"
+              >
+                {titleLine2.join("")}
+              </motion.span>
+            </span>
+          </h1>
+
+          {/* Action CTAs Wrapped in Proximity Spring Attraction Wrappers */}
+          <motion.div 
+            variants={fadeUp}
+            className="flex flex-col sm:flex-row items-center gap-4 relative z-10 w-full sm:w-auto"
           >
-            Explore Projects
-            <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-          
-          <a
-            href="#contact"
-            className="px-8 py-3.5 rounded-full font-semibold text-sm uppercase tracking-wider text-slate-300 hover:text-white glass-panel hover:bg-white/05 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 border-white/15"
+            <Magnetic range={50}>
+              <a
+                href="#projects"
+                className="w-full sm:w-auto group px-8 py-3.5 rounded-full font-semibold text-xs md:text-sm uppercase tracking-wider text-black bg-white hover:bg-slate-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_30px_rgba(255,255,255,0.08)] cursor-pointer"
+              >
+                Explore Deployments
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </Magnetic>
+            
+            <Magnetic range={50}>
+              <a
+                href="#contact"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-xs md:text-sm uppercase tracking-wider text-slate-300 hover:text-white glass-panel hover:bg-white/05 transition-all duration-300 flex items-center justify-center gap-2 border-white/10 cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                Secure Resume
+              </a>
+            </Magnetic>
+          </motion.div>
+        </div>
+
+        {/* Right Column: Off-Center Glass Specular Dashboard Panel (Spans 5 cols) */}
+        <div className="lg:col-span-5 relative flex justify-center lg:justify-end lg:mt-0 mt-8">
+          <motion.div
+            variants={glassReveal}
+            ref={cardRef}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            style={{ transform: tiltStyle, transformStyle: 'preserve-3d' }}
+            className="glass-panel glass-sweep w-full max-w-[420px] rounded-3xl p-6 md:p-8 text-left cursor-pointer border-white/10 select-none group lg:translate-y-12 lg:translate-x-6"
           >
-            <Download className="w-4 h-4" />
-            Secure Resume
-          </a>
-        </motion.div>
+            {/* Spec spotlight shader */}
+            <motion.div 
+              style={{ background: glowStyle }}
+              className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" 
+            />
+            
+            <div className="relative z-10" style={{ transform: 'translateZ(35px)' }}>
+              <div className="flex justify-between items-center mb-6">
+                <h3 className="font-space text-xs font-bold text-purple-400 uppercase tracking-widest flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping" />
+                  Product Creator
+                </h3>
+                <span className="text-[10px] font-mono text-slate-500/60">// SYS_ACTIVE</span>
+              </div>
+              
+              <h4 className="font-space font-extrabold text-xl text-slate-100 tracking-tight mb-4">
+                SOPHISTICATED COMPOSITIONS
+              </h4>
+
+              <p className="text-slate-300 text-xs md:text-sm leading-relaxed font-sans font-light mb-6">
+                I engineer highly tactile web architectures that dissolve the boundary between design and software execution. Every single drop shadow, edge-lit border, and particle coordinates are composed to form premium products.
+              </p>
+
+              <div className="flex items-center gap-6 pt-4 border-t border-white/05">
+                <div>
+                  <div className="text-[10px] font-mono text-slate-500 uppercase tracking-wider mb-1">FPS sampler</div>
+                  <div className="font-space font-bold text-sm text-purple-300 uppercase tracking-wider">60 FPS LOCKED</div>
+                </div>
+                <div>
+                  <div className="text-[10px] font-mono text-slate-500 uppercase tracking-wider mb-1">core web vitals</div>
+                  <div className="font-space font-bold text-sm text-indigo-300 uppercase tracking-wider">99% PASSED</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
       </motion.div>
     </section>
   );
