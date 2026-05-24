@@ -1,13 +1,18 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useSpring, useMotionTemplate } from 'framer-motion';
+import { motion, useSpring, useMotionTemplate, useScroll, useTransform } from 'framer-motion';
 import { staggerContainer, fadeUp, glassReveal } from '../lib/motion';
 import { Terminal, ChevronRight, Download, Activity, Globe } from 'lucide-react';
 import Magnetic from './Magnetic';
 
 export default function Hero() {
   const cardRef = useRef<HTMLDivElement>(null);
+  
+  // Real-time scroll mapping for Awwwards-level cinematic compression
+  const { scrollY } = useScroll();
+  const heroScale = useTransform(scrollY, [0, 600], [1, 0.93]);
+  const heroOpacity = useTransform(scrollY, [0, 600], [1, 0]);
   
   // Spring configurations for hyper-smooth Apple Vision Pro tilt physics
   const rotateX = useSpring(0, { stiffness: 120, damping: 20 });
@@ -78,6 +83,7 @@ export default function Hero() {
         variants={staggerContainer(0.08, 0.2)}
         initial="hidden"
         animate="show"
+        style={{ scale: heroScale, opacity: heroOpacity }}
         className="w-full max-w-6xl relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
       >
         

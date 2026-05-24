@@ -10,7 +10,7 @@
   --color-accent-violet: #8B5CF6;
   --color-accent-silver: #94A3B8;
   
-  --animate-grain: grain 8s steps(10) infinite;
+  --animate-grain: grain 8s steps(12) infinite;
   --animate-pulse-slow: pulse 12s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-scanline: scanline 6s linear infinite;
   --animate-glow-sweep: glow-sweep 3s ease-in-out infinite;
@@ -18,15 +18,17 @@
 
 @keyframes grain {
   0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-5%, -10%); }
-  20% { transform: translate(-15%, 5%); }
-  30% { transform: translate(7%, -25%); }
-  40% { transform: translate(-5%, 25%); }
-  50% { transform: translate(-15%, 10%); }
-  60% { transform: translate(15%, 0%); }
-  70% { transform: translate(0%, 15%); }
-  80% { transform: translate(3%, 35%); }
-  90% { transform: translate(-10%, 10%); }
+  8.3% { transform: translate(-5%, -10%); }
+  16.6% { transform: translate(-15%, 5%); }
+  25% { transform: translate(7%, -25%); }
+  33.3% { transform: translate(-5%, 25%); }
+  41.6% { transform: translate(-15%, 10%); }
+  50% { transform: translate(15%, 0%); }
+  58.3% { transform: translate(0%, 15%); }
+  66.6% { transform: translate(3%, 35%); }
+  75% { transform: translate(-10%, 10%); }
+  83.3% { transform: translate(12%, -15%); }
+  91.6% { transform: translate(-8%, 18%); }
 }
 
 @keyframes scanline {

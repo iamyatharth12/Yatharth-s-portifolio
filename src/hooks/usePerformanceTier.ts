@@ -32,7 +32,47 @@ export function usePerformanceTier(): PerformanceTier {
     }
 
     setTier(detectedTier);
+
+    // If already detected as LOW, no need to sample frame rate
+    if (detectedTier === 'LOW') return;
+
+    // 4. Real-time active FPS performance sampling (1.5-second loop)
+    let frameCount = 0;
+    let startTime = performance.now();
+    let rAFId: number;
+
+    const sample = (now: number) => {
+      frameCount++;
+      const elapsed = now - startTime;
+
+      if (elapsed >= 1500) {
+        const fps = (frameCount * 1000) / elapsed;
+        
+        // If device has trouble maintaining a locked 60 FPS transition profile, dynamically step down
+        if (fps < 48) {
+          setTier('LOW');
+        } else if (fps < 54 && detectedTier === 'HIGH') {
+          setTier('MEDIUM');
+        }
+      } else {
+        rAFId = requestAnimationFrame(sample);
+      }
+    };
+
+    // Delay start slightly to bypass initial paint jitters / asset loading spikes
+    const startTimeout = setTimeout(() => {
+      // Ensure tab is active before sampling to avoid measuring background throttling
+      if (document.visibilityState === 'visible') {
+        rAFId = requestAnimationFrame(sample);
+      }
+    }, 150);
+
+    return () => {
+      clearTimeout(startTimeout);
+      if (rAFId) cancelAnimationFrame(rAFId);
+    };
   }, []);
 
   return tier;
 }
+
